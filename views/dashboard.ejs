@@ -1,0 +1,23 @@
+<%- include('top') %>
+<h1>Hi <%= user %>!</h1>
+<div class="stats">
+  <div class="stat violet"><b><%= stats.total %></b>Total</div>
+  <div class="stat yellow"><b><%= stats.pending %></b>Pending</div>
+  <div class="stat blue"><b><%= stats.progress %></b>In progress</div>
+  <div class="stat green"><b><%= stats.done %></b>Completed</div>
+</div>
+<section class="panel">
+  <h2>Your marble jar</h2>
+  <div class="jar">
+    <% marbles.slice(-60).forEach(t => { %><span class="marble <%= t.category.toLowerCase() %>" title="<%= t.title %>"></span><% }) %>
+  </div>
+  <p><%= stats.done ? `${stats.done} of ${stats.total} tasks in the jar.` : 'Complete a task to drop in your first marble.' %></p>
+</section>
+<h2>Coming up</h2>
+<% if (!upcoming.length) { %><p>Nothing coming up. <a href="/tasks/new">Add a task</a></p><% } %>
+<% upcoming.forEach(task => { %><%- include('card', { task, back: 'dashboard' }) %><% }) %>
+<% if (late.length) { %>
+  <h2>Waiting for a comeback</h2>
+  <% late.forEach(task => { %><%- include('card', { task, back: 'dashboard' }) %><% }) %>
+<% } %>
+<%- include('bottom') %>

@@ -1,0 +1,16 @@
+<%- include('top') %>
+<h1>My tasks</h1>
+<form class="filters" method="get" action="/tasks">
+  <input type="search" name="q" value="<%= q %>" placeholder="Search by title" aria-label="Search by title">
+  <% [['category', CATEGORIES], ['priority', PRIORITIES], ['status', STATUSES]].forEach(([key, list]) => { %>
+    <select name="<%= key %>" aria-label="Filter by <%= key %>">
+      <option value="">Any <%= key %></option>
+      <% list.forEach(v => { %><option <%= query[key] === v ? 'selected' : '' %>><%= v %></option><% }) %>
+    </select>
+  <% }) %>
+  <button class="btn violet">Search</button>
+  <a href="/tasks">Clear</a>
+</form>
+<% if (!tasks.length) { %><p class="panel">No tasks match. Clear the filters or <a href="/tasks/new">add a task</a>.</p><% } %>
+<% tasks.forEach(task => { %><%- include('card', { task, back: 'tasks' }) %><% }) %>
+<%- include('bottom') %>

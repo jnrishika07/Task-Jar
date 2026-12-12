@@ -1,0 +1,22 @@
+<%- include('top') %>
+<section class="panel narrow">
+  <h1><%= task._id ? 'Edit task' : 'Add task' %></h1>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <form method="post" action="<%= task._id ? '/tasks/' + task.id : '/tasks' %>" class="stack">
+    <label>Title <input name="title" maxlength="100" value="<%= task.title || '' %>" required></label>
+    <label>Description <textarea name="description" rows="4" maxlength="1000"><%= task.description || '' %></textarea></label>
+    <% [['category', CATEGORIES, 'Academic'], ['priority', PRIORITIES, 'Medium'], ['status', STATUSES, 'Pending']].forEach(([key, list, def]) => { %>
+      <label><%= key[0].toUpperCase() + key.slice(1) %>
+        <select name="<%= key %>">
+          <% list.forEach(v => { %><option <%= (task[key] || def) === v ? 'selected' : '' %>><%= v %></option><% }) %>
+        </select>
+      </label>
+    <% }) %>
+    <label>Progress: <output><%= task.progress || 0 %></output>%
+      <input type="range" name="progress" min="0" max="100" step="5" value="<%= task.progress || 0 %>" oninput="this.parentNode.querySelector('output').value=this.value">
+    </label>
+    <label>Due date <input type="date" name="dueDate" value="<%= task.dueDate && !isNaN(new Date(task.dueDate)) ? new Date(task.dueDate).toISOString().slice(0,10) : '' %>" required></label>
+    <button class="btn pink">Save task</button>
+  </form>
+</section>
+<%- include('bottom') %>

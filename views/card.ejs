@@ -1,0 +1,20 @@
+<% const late = task.status !== 'Completed' && task.dueDate < today; %>
+<article class="task <%= task.category.toLowerCase() %>">
+  <div>
+    <h3><a href="/tasks/<%= task.id %>"><%= task.title %></a></h3>
+    <p>
+      <span class="tag"><%= task.category %></span>
+      <span class="tag <%= task.priority.toLowerCase() %>"><%= task.priority %> priority</span>
+      <span>Due <%= task.dueDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) %></span>
+      <% if (late) { %><span class="tag comeback">Ready for a comeback</span><% } %>
+    </p>
+    <div class="bar" role="progressbar" aria-label="Progress" aria-valuenow="<%= task.progress %>" aria-valuemin="0" aria-valuemax="100"><i style="width:<%= task.progress %>%"></i></div>
+  </div>
+  <form method="post" action="/tasks/<%= task.id %>/status">
+    <input type="hidden" name="back" value="<%= back %>">
+    <select name="status" aria-label="Status of <%= task.title %>">
+      <% STATUSES.forEach(s => { %><option <%= s === task.status ? 'selected' : '' %>><%= s %></option><% }) %>
+    </select>
+    <button class="btn teal">Update</button>
+  </form>
+</article>

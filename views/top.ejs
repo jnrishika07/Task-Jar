@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskJar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">🫙 TaskJar</a>
+  <% if (user) { %>
+  <nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/tasks">My tasks</a>
+    <a class="btn pink" href="/tasks/new">Add task</a>
+    <form method="post" action="/logout"><button class="btn plain">Log out</button></form>
+  </nav>
+  <% } %>
+</header>
+<main>
+<% if (flash) { %><p class="flash" role="status"><%= flash %></p><% } %>

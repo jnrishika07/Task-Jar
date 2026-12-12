@@ -1,0 +1,17 @@
+<%- include('top') %>
+<section class="panel narrow">
+  <h1><%= mode === 'login' ? 'Welcome back!' : 'Start your jar' %></h1>
+  <p>Finish a task, earn a marble.</p>
+  <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/<%= mode %>" class="stack">
+    <% if (mode === 'register') { %>
+      <label>Name <input name="name" value="<%= values.name || '' %>" required></label>
+    <% } %>
+    <label>Email <input type="email" name="email" value="<%= values.email || '' %>" required></label>
+    <label>Password <input type="password" name="password" minlength="6" required></label>
+    <button class="btn pink"><%= mode === 'login' ? 'Log in' : 'Create account' %></button>
+  </form>
+  <p><% if (mode === 'login') { %>New here? <a href="/register">Create an account</a>
+     <% } else { %>Have an account? <a href="/login">Log in</a><% } %></p>
+</section>
+<%- include('bottom') %>

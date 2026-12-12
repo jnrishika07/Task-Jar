@@ -1,0 +1,13 @@
+<%- include('top') %>
+<section class="panel narrow">
+  <h1><%= task.title %></h1>
+  <p class="desc"><%= task.description || 'No description.' %></p>
+  <p><%= task.category %>, <%= task.priority %> priority</p>
+  <p><%= task.status %>, <%= task.progress %>% done</p>
+  <p>Due <%= task.dueDate.toLocaleDateString('en-IN', { dateStyle: 'long', timeZone: 'UTC' }) %></p>
+  <a class="btn violet" href="/tasks/<%= task.id %>/edit">Edit task</a>
+  <form method="post" action="/tasks/<%= task.id %>/delete" data-confirm="Delete this task?">
+    <button class="btn plain">Delete task</button>
+  </form>
+</section>
+<%- include('bottom') %>
